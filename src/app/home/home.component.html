@@ -1,0 +1,1142 @@
+<nav class="navbar">
+  <div class="navbar__inner">
+    <div class="navbar__row">
+      <!-- Logo -->
+      <a class="navbar__logo" href="#" (click)="closeMenu()">
+        <span class="navbar__logoBadge" aria-hidden="true">
+          <!-- Shield icon -->
+          <svg class="navbar__logoIcon" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6l8-4z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="navbar__brand">NAFDAC</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="navbar__desktop">
+        <a
+          *ngFor="let link of navLinks; trackBy: trackByName"
+          class="navbar__link"
+          [href]="link.href"
+        >
+          {{ link.name }}
+        </a>
+
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="onPortalLogin()"
+        >
+          Portal Login
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="navbar__mobileBtnWrap">
+        <button
+          type="button"
+          class="navbar__iconBtn"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="isOpen"
+          aria-label="Toggle menu"
+        >
+          <ng-container *ngIf="isOpen; else menuIcon">
+            <!-- X icon -->
+            <svg class="navbar__icon" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </ng-container>
+
+          <ng-template #menuIcon>
+            <!-- Menu icon -->
+            <svg class="navbar__icon" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 6h16M4 12h16M4 18h16"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </ng-template>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div class="navbar__mobile" [@mobileMenu]="isOpen ? 'open' : 'closed'">
+    <div class="navbar__mobileInner">
+      <a
+        *ngFor="let link of navLinks; trackBy: trackByName"
+        class="navbar__mobileLink"
+        [href]="link.href"
+        (click)="closeMenu()"
+      >
+        {{ link.name }}
+      </a>
+
+      <div class="navbar__mobileCta">
+        <button
+          type="button"
+          class="btn btn--secondary btn--full"
+          (click)="onPortalLogin()"
+        >
+          Portal Login
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION  -->
+<section class="hero hero-carousel">
+  <div
+    *ngFor="let img of heroSlides; let i = index"
+    class="hero-slide"
+    [class.active]="i === currentSlide"
+    [ngStyle]="{ 'background-image': 'url(' + img + ')' }"
+  ></div>
+
+  <div class="hero__inner">
+    <div class="hero__content">
+      <!-- Badge -->
+      <div class="hero__badge" [@fadeUp]>
+        <!-- ShieldCheck icon (inline SVG) -->
+        <svg
+          class="hero__badgeIcon"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6l8-4z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M9 12l2 2 4-4"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <span class="hero__badgeText">NAFDAC Official Portal</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="hero__title" [@fadeUp] style="animation-delay: 0.1s">
+        Safeguarding Nigeria's Health
+        <span class="hero__break"></span>
+        <span class="hero__titleAccent">Food &amp; Drug Regulation</span>
+      </h1>
+
+      <!-- Description -->
+      <p class="hero__subtitle" [@fadeUp] style="animation-delay: 0.2s">
+        The National Agency for Food and Drug Administration and Control
+        (NAFDAC) ensures the safety, quality, and efficacy of food, drugs,
+        cosmetics, medical devices, and chemicals for all Nigerians.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero__actions" [@fadeUp] style="animation-delay: 0.3s">
+        <button
+          type="button"
+          class="btn btn--secondary btn--lg btn--gap"
+          (click)="onProductRegistration()"
+        >
+          Product Registration
+          <!-- ArrowRight icon -->
+          <svg
+            class="btn__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h12"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M13 6l6 6-6 6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--outline btn--lg"
+          (click)="onVerifyProduct()"
+        >
+          Verify Product
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-rotating-globe></app-rotating-globe>
+
+<!-- STATS SECTION  -->
+<section class="statsbar" [class.statsbar--inView]="statsInView">
+  <div class="statsbar__inner">
+    <div class="statsbar__grid">
+      <div
+        class="stat"
+        *ngFor="let stat of stats; let i = index; trackBy: trackByStatId"
+        [style.transitionDelay]="i * 0.1 + 's'"
+      >
+        <div class="stat__label">{{ stat.name }}</div>
+        <div class="stat__value">{{ stat.value }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS SECTION -->
+<section class="tools" [class.tools--inView]="toolsInView">
+  <!-- Background Pattern -->
+  <div class="tools__pattern" aria-hidden="true"></div>
+
+  <div class="tools__inner">
+    <div class="tools__header">
+      <p class="tools__kicker" [class.inView]="toolsInView">
+        Self-Service Tools
+      </p>
+
+      <h2
+        class="tools__title"
+        [class.inView]="toolsInView"
+        [style.transitionDelay]="'0.1s'"
+      >
+        Prepare Your Application
+      </h2>
+
+      <p
+        class="tools__subtitle"
+        [class.inView]="toolsInView"
+        [style.transitionDelay]="'0.2s'"
+      >
+        Use our online tools to estimate costs, check document readiness, and
+        track your applications.
+      </p>
+    </div>
+
+    <div class="tools__grid">
+      <article
+        class="toolCard"
+        *ngFor="let tool of tools; let i = index; trackBy: trackByToolId"
+        [style.transitionDelay]="i * 0.1 + 's'"
+      >
+        <span *ngIf="tool.badge" class="toolCard__badge">{{ tool.badge }}</span>
+
+        <div class="toolCard__row">
+          <div class="toolCard__iconWrap" aria-hidden="true">
+            <ng-container [ngSwitch]="tool.icon">
+              <!-- Calculator -->
+              <svg
+                *ngSwitchCase="'calculator'"
+                class="toolCard__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M8 7h8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M8 11h2M12 11h2M16 11h0"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M8 15h2M12 15h2M16 15h0"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <!-- ClipboardCheck -->
+              <svg
+                *ngSwitchCase="'clipboard'"
+                class="toolCard__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M9 5h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M9 5a3 3 0 0 1 6 0"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M9.5 14l1.5 1.5L15.5 11"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+              <!-- FileSearch -->
+              <svg
+                *ngSwitchCase="'filesearch'"
+                class="toolCard__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" />
+                <path
+                  d="M11 15a3 3 0 1 0 0.001-6A3 3 0 0 0 11 15z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M16 16l-1.5-1.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <!-- Clock -->
+              <svg
+                *ngSwitchCase="'clock'"
+                class="toolCard__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M12 22a10 10 0 1 0-0.001-20A10 10 0 0 0 12 22z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M12 6v6l4 2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </ng-container>
+          </div>
+
+          <div class="toolCard__body">
+            <h3 class="toolCard__title">{{ tool.name }}</h3>
+            <p class="toolCard__desc">{{ tool.description }}</p>
+
+            <ul class="toolCard__features">
+              <li
+                class="toolCard__feature"
+                *ngFor="let feature of tool.features; trackBy: trackByFeature"
+              >
+                {{ feature }}
+              </li>
+            </ul>
+
+            <div class="toolCard__ctaWrap">
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm btn--gap"
+                (click)="onToolCta(tool.id)"
+              >
+                {{ tool.cta }}
+                <!-- ArrowRight -->
+                <svg
+                  class="btn__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE SECTION -->
+<section class="features" [class.features--inView]="featuresInView">
+  <div class="features__inner">
+    <header class="features__header">
+      <h2 class="features__kicker">Agency Services</h2>
+      <p class="features__headline">Comprehensive Regulatory Oversight</p>
+      <p class="features__subhead">
+        NAFDAC provides integrated services to ensure the quality and safety of
+        regulated products across Nigeria.
+      </p>
+    </header>
+
+    <div class="features__grid">
+      <article
+        class="featureCard"
+        *ngFor="
+          let feature of features;
+          let i = index;
+          trackBy: trackByFeatureName
+        "
+        [style.transitionDelay]="i * 0.1 + 's'"
+      >
+        <div class="featureCard__iconWrap" aria-hidden="true">
+          <ng-container [ngSwitch]="feature.icon">
+            <!-- FileText -->
+            <svg
+              *ngSwitchCase="'filetext'"
+              class="featureCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M8 13h8M8 17h8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <!-- ShieldCheck -->
+            <svg
+              *ngSwitchCase="'shieldcheck'"
+              class="featureCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6l8-4z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 12l2 2 4-4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <!-- BarChart3 -->
+            <svg
+              *ngSwitchCase="'barchart'"
+              class="featureCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M4 20V10"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M10 20V4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16 20v-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M22 20H2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </ng-container>
+        </div>
+
+        <div class="featureCard__body">
+          <h3 class="featureCard__title">{{ feature.name }}</h3>
+          <p class="featureCard__desc">{{ feature.description }}</p>
+
+          <button
+            type="button"
+            class="featureCard__link"
+            (click)="onLearnMore(feature.name)"
+          >
+            Learn more
+            <svg
+              class="featureCard__arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 12h12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M13 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFICATION SECTION -->
+<section class="docval" [class.docval--inView]="documentValidationInView">
+  <div class="docval__inner">
+    <div class="docval__header">
+      <h2 class="docval__kicker">Verify Authenticity</h2>
+      <p class="docval__title">Verify NAFDAC Documents</p>
+      <p class="docval__subtitle">
+        Confirm the authenticity of certificates, permits, and product
+        registrations issued by NAFDAC.
+      </p>
+    </div>
+
+    <div class="docval__card">
+      <!-- Tabs -->
+      <div class="docval__tabs" role="tablist" aria-label="Verification type">
+        <button
+          *ngFor="let type of verificationTypes; trackBy: trackByVerType"
+          type="button"
+          class="docval__tab"
+          [class.isActive]="activeType === type.id"
+          (click)="setActiveType(type.id)"
+          role="tab"
+          [attr.aria-selected]="activeType === type.id"
+        >
+          <span class="docval__tabIcon" aria-hidden="true">
+            <ng-container [ngSwitch]="type.icon">
+              <!-- CheckCircle -->
+              <svg
+                *ngSwitchCase="'checkcircle'"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M12 22a10 10 0 1 0-0.001-20A10 10 0 0 0 12 22z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M8.5 12.5l2.2 2.2 4.8-5.2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+              <!-- Truck -->
+              <svg *ngSwitchCase="'truck'" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 7h11v10H3z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M14 10h4l3 3v4h-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M7 17a2 2 0 1 0 0.001 4A2 2 0 0 0 7 17z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M18 17a2 2 0 1 0 0.001 4A2 2 0 0 0 18 17z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+
+              <!-- Award -->
+              <svg *ngSwitchCase="'award'" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 15a6 6 0 1 0-0.001-12A6 6 0 0 0 12 15z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M9 14l-2 7 5-3 5 3-2-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </ng-container>
+          </span>
+
+          <span class="docval__tabText">{{ type.name }}</span>
+        </button>
+      </div>
+
+      <!-- Input area -->
+      <div class="docval__body">
+        <div class="docval__formRow">
+          <div class="docval__field">
+            <span class="docval__fieldIcon" aria-hidden="true">
+              <!-- FileCheck icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" />
+                <path
+                  d="M9 15l2 2 4-4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+
+            <input
+              type="text"
+              class="docval__input"
+              [(ngModel)]="verificationNumber"
+              [placeholder]="'Enter ' + activeTypeName + ' Number'"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="btn btn--secondary btn--lg docval__cta"
+            (click)="onVerifyNow()"
+          >
+            <span class="btn__iconLeft" aria-hidden="true">
+              <!-- Search icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M10.5 18a7.5 7.5 0 1 0 0.001-15A7.5 7.5 0 0 0 10.5 18z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M16.5 16.5L21 21"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            Verify Now
+          </button>
+        </div>
+
+        <p class="docval__hint">
+          Enter the full registration number as it appears on your document
+          (e.g., NAFDAC/REG/2023/12345).
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guidelines" [class.guidelines--inView]="guidelinesInView">
+  <div class="guidelines__inner">
+    <header class="guidelines__header">
+      <h2 class="guidelines__kicker">Regulatory Framework</h2>
+      <p class="guidelines__title">Regulatory Guidelines</p>
+      <p class="guidelines__subtitle">
+        Access official NAFDAC guidelines and regulatory documents to ensure
+        compliance with Nigerian standards.
+      </p>
+    </header>
+
+    <div class="guidelines__grid">
+      <article
+        class="guideCard"
+        *ngFor="
+          let item of guidelines;
+          let i = index;
+          trackBy: trackByGuidelineTitle
+        "
+        [style.transitionDelay]="i * 0.1 + 's'"
+      >
+        <div class="guideCard__iconWrap" aria-hidden="true">
+          <ng-container [ngSwitch]="item.icon">
+            <!-- Utensils -->
+            <svg
+              *ngSwitchCase="'utensils'"
+              class="guideCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M4 3v7a3 3 0 0 0 3 3v8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M8 3v7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M12 3v7a3 3 0 0 1-3 3"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16 3v18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 7v6a2 2 0 0 1-2 2h-2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <!-- Pill -->
+            <svg
+              *ngSwitchCase="'pill'"
+              class="guideCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M10 14l7-7a4 4 0 0 0-6-6l-7 7a4 4 0 1 0 6 6z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8.5 8.5l7 7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <!-- Sparkles -->
+            <svg
+              *ngSwitchCase="'sparkles'"
+              class="guideCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M12 2l1.2 4.2L17.5 8l-4.3 1.8L12 14l-1.2-4.2L6.5 8l4.3-1.8L12 2z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M19 13l.7 2.3L22 16l-2.3.7L19 19l-.7-2.3L16 16l2.3-.7L19 13z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M4 14l.7 2.3L7 17l-2.3.7L4 20l-.7-2.3L1 17l2.3-.7L4 14z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <!-- Stethoscope -->
+            <svg
+              *ngSwitchCase="'stethoscope'"
+              class="guideCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M6 3v6a6 6 0 0 0 12 0V3"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M12 15v3a4 4 0 0 0 8 0v-2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 14a2 2 0 1 0 0.001 4A2 2 0 0 0 20 14z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+
+            <!-- FlaskConical -->
+            <svg
+              *ngSwitchCase="'flask'"
+              class="guideCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M10 2v6l-6 10a3 3 0 0 0 2.6 4.5h10.8A3 3 0 0 0 20 18L14 8V2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8 12h8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <!-- Ship -->
+            <svg
+              *ngSwitchCase="'ship'"
+              class="guideCard__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M3 18l9 4 9-4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M3 18V9l9-4 9 4v9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 5v13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </ng-container>
+        </div>
+
+        <h3 class="guideCard__title">{{ item.title }}</h3>
+        <p class="guideCard__desc">{{ item.description }}</p>
+
+        <div class="guideCard__footer">
+          <button
+            type="button"
+            class="guideCard__download"
+            (click)="onDownloadGuideline(item)"
+          >
+            <span class="guideCard__fileIcon" aria-hidden="true">
+              <!-- FileText -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" />
+                <path
+                  d="M8 13h8M8 17h8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+
+            <span class="guideCard__downloadText">Download PDF</span>
+
+            <span class="guideCard__dlIcon" aria-hidden="true">
+              <!-- Download -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3v10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M8 11l4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M4 21h16"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED PARTNERS -->
+<section class="trusted">
+  <div class="trusted__inner">
+    <h2 class="trusted__title">Recognized by International Partners</h2>
+
+    <div class="trusted__grid">
+      <div
+        class="trustedCard"
+        *ngFor="let partner of partners; trackBy: trackByPartner"
+      >
+        <div class="trustedCard__content">
+          <span class="trustedCard__icon" aria-hidden="true">
+            <!-- Building2 icon (inline SVG) -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 21V7a2 2 0 0 1 2-2h6v16"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M13 21V3h6a2 2 0 0 1 2 2v16"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M7 9h0M7 13h0M7 17h0"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M17 9h0M17 13h0M17 17h0"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+
+          <span class="trustedCard__label">{{ partner }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer class="footer" aria-labelledby="footer-heading">
+  <h2 id="footer-heading" class="srOnly">Footer</h2>
+
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <!-- Brand -->
+      <div class="footer__brand">
+        <div class="footer__logoRow">
+          <span class="footer__logoBadge" aria-hidden="true">
+            <!-- Shield icon -->
+            <svg class="footer__logoIcon" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6l8-4z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="footer__brandName">NAFDAC</span>
+        </div>
+
+        <p class="footer__brandText">
+          National Agency for Food and Drug Administration and Control.
+          <br />
+          Safeguarding public health through effective regulation.
+        </p>
+
+        <div class="footer__social">
+          <!-- Social placeholders could go here -->
+        </div>
+      </div>
+
+      <!-- Columns -->
+      <div class="footer__cols">
+        <div class="footer__colGroup">
+          <div class="footer__col">
+            <h3 class="footer__heading">Platform</h3>
+            <ul class="footer__list" role="list">
+              <li
+                *ngFor="let item of footerPlatformLinks; trackBy: trackByString"
+              >
+                <a class="footer__link" href="#">{{ item }}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Support</h3>
+            <ul class="footer__list" role="list">
+              <li
+                *ngFor="let item of footerSupportLinks; trackBy: trackByString"
+              >
+                <a class="footer__link" href="#">{{ item }}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__colGroup">
+          <div class="footer__col">
+            <h3 class="footer__heading">Contact</h3>
+            <ul class="footer__list" role="list">
+              <li class="footer__contactItem">
+                <span class="footer__contactIcon" aria-hidden="true">
+                  <!-- Mail -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 6h16v12H4z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 7l8 6 8-6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span>info@nafdac.gov.ng</span>
+              </li>
+
+              <li class="footer__contactItem">
+                <span class="footer__contactIcon" aria-hidden="true">
+                  <!-- Phone -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.3 19.3 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span>+234 9 524 0994</span>
+              </li>
+
+              <li class="footer__contactItem footer__contactItem--top">
+                <span class="footer__contactIcon" aria-hidden="true">
+                  <!-- MapPin -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 22s7-4.4 7-12a7 7 0 1 0-14 0c0 7.6 7 12 7 12z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M12 10.5a2.5 2.5 0 1 0 0.001-5 2.5 2.5 0 0 0 0 5z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </span>
+                <span>
+                  NAFDAC Headquarters,<br />
+                  Plot 2032, Olusegun Obasanjo Way,<br />
+                  Wuse Zone 7, Abuja, Nigeria
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        &copy; {{ currentYear }} NAFDAC - Federal Republic of Nigeria. All
+        rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
