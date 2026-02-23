@@ -1,0 +1,164 @@
+<section
+  class="hero"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  <!-- Background layers -->
+  <ng-container
+    *ngFor="let slide of slides; let idx = index; trackBy: trackByIndex"
+  >
+    <div class="hero-bg" [class.is-active]="currentSlide === idx">
+      <div
+        class="hero-bg__image"
+        [class.is-zoomed]="currentSlide === idx"
+        [style.backgroundImage]="'url(' + slide.image + ')'"
+      ></div>
+
+      <div
+        class="hero-bg__gradient"
+        [style.backgroundImage]="bgGradient(slide)"
+      ></div>
+      <div class="hero-bg__shade"></div>
+
+      <div
+        class="hero-bg__pattern"
+        [style.backgroundImage]="slide.pattern"
+      ></div>
+    </div>
+  </ng-container>
+
+  <!-- Content -->
+  <div class="hero-inner">
+    <div class="hero-content">
+      <ng-container
+        *ngFor="let slide of slides; let idx = index; trackBy: trackByIndex"
+      >
+        <div class="slide" [class.is-active]="currentSlide === idx">
+          <div class="pill">
+            <!-- Zap icon -->
+            <svg class="pill__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M13 2L3 14h8l-1 8 11-14h-8l0-6z" />
+            </svg>
+            <span class="pill__text">{{ slide.tag }}</span>
+          </div>
+
+          <h1 class="title">
+            <ng-container *ngIf="titleParts(slide).hasTag; else titleNoTag">
+              {{ titleParts(slide).before }}
+              <span class="accent" [attr.data-accent]="slide.accent">{{
+                slide.tag
+              }}</span>
+              {{ titleParts(slide).after }}
+            </ng-container>
+
+            <ng-template #titleNoTag>
+              {{ slide.title }}
+            </ng-template>
+          </h1>
+
+          <p class="desc">{{ slide.description }}</p>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary">
+              Submit Application
+            </button>
+            <button type="button" class="btn btn-ghost">Track Status</button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat__icon stat__icon--emerald">
+          <!-- CheckCircle -->
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7z"
+            />
+          </svg>
+        </div>
+        <div class="stat__meta">
+          <span class="stat__kicker">Certification</span>
+          <span class="stat__value">WHO GBT Aligned</span>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="stat__icon stat__icon--blue">
+          <!-- ShieldCheck -->
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1 14-3-3 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"
+            />
+          </svg>
+        </div>
+        <div class="stat__meta">
+          <span class="stat__kicker">Compliance</span>
+          <span class="stat__value">PIC/S Global Standard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="dots">
+      <button
+        type="button"
+        class="dot"
+        *ngFor="let _ of slides; let idx = index; trackBy: trackByIndex"
+        (click)="goToSlide(idx)"
+        [attr.aria-label]="'Go to slide ' + (idx + 1)"
+      >
+        <span class="dot__track">
+          <span
+            class="dot__fill"
+            [style.width]="currentSlide === idx ? progress + '%' : '0%'"
+          ></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="nav">
+      <button
+        type="button"
+        class="nav__btn"
+        (click)="prevSlide()"
+        aria-label="Previous slide"
+      >
+        <!-- ChevronLeft -->
+        <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M15.4 19 8.4 12l7-7 1.4 1.4L11.2 12l5.6 5.6z"
+          />
+        </svg>
+      </button>
+
+      <div class="nav__count">{{ currentSlide + 1 }} / {{ slides.length }}</div>
+
+      <button
+        type="button"
+        class="nav__btn"
+        (click)="nextSlide()"
+        aria-label="Next slide"
+      >
+        <!-- ChevronRight -->
+        <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M8.6 5 15.6 12l-7 7-1.4-1.4L12.8 12 7.2 6.4z"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Glow blobs -->
+  <div class="glow glow--a"></div>
+  <div class="glow glow--b"></div>
+</section>
