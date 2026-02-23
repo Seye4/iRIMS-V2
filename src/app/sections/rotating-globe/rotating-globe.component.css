@@ -12,7 +12,7 @@
   aspect-ratio: 1 / 1;
 
   /* ✅ scoped vars (Angular-friendly) */
-  --orbit-speed: 20s;
+  --orbit-speed: 26s;
   --orbit-radius: 240%;
 }
 
@@ -52,10 +52,12 @@
   height: clamp(90px, 14vw, 140px);
   margin-left: calc(clamp(90px, 14vw, 140px) / -2);
   margin-top: calc(clamp(90px, 14vw, 140px) / -2);
+
+  transition: transform 0.3s ease;
 }
 
 /* ✅ responsive orbit radius */
-.orbit-item:nth-child(1) {
+/* .orbit-item:nth-child(1) {
   transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg);
 }
 .orbit-item:nth-child(2) {
@@ -63,6 +65,24 @@
 }
 .orbit-item:nth-child(3) {
   transform: rotate(240deg) translateX(var(--orbit-radius)) rotate(-240deg);
+} */
+.orbit-item:nth-child(1) {
+  transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg);
+}
+.orbit-item:nth-child(2) {
+  transform: rotate(60deg) translateX(var(--orbit-radius)) rotate(-60deg);
+}
+.orbit-item:nth-child(3) {
+  transform: rotate(120deg) translateX(var(--orbit-radius)) rotate(-120deg);
+}
+.orbit-item:nth-child(4) {
+  transform: rotate(180deg) translateX(var(--orbit-radius)) rotate(-180deg);
+}
+.orbit-item:nth-child(5) {
+  transform: rotate(240deg) translateX(var(--orbit-radius)) rotate(-240deg);
+}
+.orbit-item:nth-child(6) {
+  transform: rotate(300deg) translateX(var(--orbit-radius)) rotate(-300deg);
 }
 
 /* Image styling */
