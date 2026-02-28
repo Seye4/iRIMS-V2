@@ -1,0 +1,116 @@
+<section class="dash">
+  <div class="container">
+    <div class="header">
+      <div>
+        <h2 class="title">Public Regulatory Dashboard</h2>
+        <p class="subtitle">
+          Real-time transparency into NAFDAC regulatory activities and
+          efficiency metrics.
+        </p>
+      </div>
+
+      <div class="status">
+        <p class="status-label">System Status</p>
+        <div class="status-row">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="status-text">All Systems Operational</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card" *ngFor="let m of metrics; index as idx">
+        <div class="metric-icon">
+          <!-- Inline SVG icons (simple equivalents) -->
+          <ng-container [ngSwitch]="m.icon">
+            <!-- file -->
+            <svg
+              *ngSwitchCase="'file'"
+              viewBox="0 0 24 24"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              ></path>
+              <path d="M14 2v6h6"></path>
+            </svg>
+
+            <!-- trend -->
+            <svg
+              *ngSwitchCase="'trend'"
+              viewBox="0 0 24 24"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 17l6-6 4 4 8-8"></path>
+              <path d="M14 7h7v7"></path>
+            </svg>
+
+            <!-- check -->
+            <svg
+              *ngSwitchCase="'check'"
+              viewBox="0 0 24 24"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M20 6L9 17l-5-5"></path>
+            </svg>
+
+            <!-- users -->
+            <svg
+              *ngSwitchCase="'users'"
+              viewBox="0 0 24 24"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </ng-container>
+        </div>
+
+        <div class="metric-body">
+          <p class="metric-label">{{ m.label }}</p>
+          <p class="metric-value">{{ m.value }}</p>
+
+          <p
+            class="metric-trend"
+            [class.pos]="isPositiveTrend(m.trend)"
+            [class.neutral]="!isPositiveTrend(m.trend)"
+          >
+            {{ m.trend }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3 class="chart-title">Registered Products by Category (2024 YTD)</h3>
+
+      <apx-chart
+        [series]="series"
+        [chart]="chart"
+        [xaxis]="xaxis"
+        [yaxis]="yaxis"
+        [grid]="grid"
+        [plotOptions]="plotOptions"
+        [dataLabels]="dataLabels"
+        [tooltip]="tooltip"
+        [stroke]="stroke"
+        [colors]="colors"
+      >
+      </apx-chart>
+    </div>
+  </div>
+</section>

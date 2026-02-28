@@ -1,0 +1,207 @@
+<section id="resources" class="guidance">
+  <div class="container">
+    <div class="layout">
+      <!-- LEFT -->
+      <div class="left">
+        <div class="sticky">
+          <h2 class="title">Industry Technical Guidance</h2>
+          <p class="subtitle">
+            Empowering regulated entities with official documentation,
+            compliance templates, and comprehensive learning resources for
+            successful regulatory pathways.
+          </p>
+
+          <div class="cta-stack">
+            <!-- Video Tutorials -->
+            <button
+              class="cta cta-green"
+              type="button"
+              (click)="openVideoTutorials()"
+            >
+              <span class="cta-icon" aria-hidden="true">
+                <!-- PlayCircle -->
+                <svg
+                  viewBox="0 0 24 24"
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+              </span>
+              <span class="cta-text">
+                <span class="cta-title">Video Tutorials</span>
+                <span class="cta-sub">Watch how-to guides for iRIMS</span>
+              </span>
+            </button>
+
+            <!-- First-Time User Guide -->
+            <button
+              class="cta cta-gray"
+              type="button"
+              (click)="openFirstTimeGuide()"
+            >
+              <span class="cta-icon muted" aria-hidden="true">
+                <!-- Info -->
+                <svg
+                  viewBox="0 0 24 24"
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+              </span>
+              <span class="cta-text">
+                <span class="cta-title">First-Time User Guide</span>
+                <span class="cta-sub muted-sub"
+                  >Quick start instructions for new companies</span
+                >
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <!-- Categories -->
+        <div class="cat-grid">
+          <div
+            class="cat-card"
+            *ngFor="let cat of categories; trackBy: trackByIndex"
+            role="button"
+            tabindex="0"
+          >
+            <div class="cat-top">
+              <span class="cat-icon" aria-hidden="true">
+                <ng-container [ngSwitch]="cat.icon">
+                  <!-- BookOpen -->
+                  <svg
+                    *ngSwitchCase="'bookOpen'"
+                    viewBox="0 0 24 24"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M2 4h7a4 4 0 0 1 4 4v13H6a4 4 0 0 0-4 4z"></path>
+                    <path d="M22 4h-7a4 4 0 0 0-4 4v13h7a4 4 0 0 1 4 4z"></path>
+                  </svg>
+
+                  <!-- FileText -->
+                  <svg
+                    *ngSwitchCase="'fileText'"
+                    viewBox="0 0 24 24"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    ></path>
+                    <path d="M14 2v6h6"></path>
+                    <path d="M16 13H8"></path>
+                    <path d="M16 17H8"></path>
+                  </svg>
+
+                  <!-- Calendar -->
+                  <svg
+                    *ngSwitchCase="'calendar'"
+                    viewBox="0 0 24 24"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <path d="M16 2v4"></path>
+                    <path d="M8 2v4"></path>
+                    <path d="M3 10h18"></path>
+                  </svg>
+
+                  <!-- HelpCircle -->
+                  <svg
+                    *ngSwitchCase="'helpCircle'"
+                    viewBox="0 0 24 24"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2-3 4"></path>
+                    <path d="M12 17h.01"></path>
+                  </svg>
+                </ng-container>
+              </span>
+
+              <span class="badge">{{ cat.count }} Files</span>
+            </div>
+
+            <h3 class="cat-title">{{ cat.title }}</h3>
+          </div>
+        </div>
+
+        <!-- Popular Downloads -->
+        <div class="library">
+          <div class="library-head">
+            <h4 class="library-title">Most Downloaded Guidelines</h4>
+            <button class="link" type="button" (click)="openLibrary()">
+              View All Library
+            </button>
+          </div>
+
+          <div class="library-body">
+            <div
+              class="row"
+              *ngFor="let doc of popularDocs; trackBy: trackByIndex"
+            >
+              <div class="row-left">
+                <div
+                  class="format"
+                  [class.pdf]="doc.format === 'PDF'"
+                  [class.docx]="doc.format === 'DOCX'"
+                >
+                  {{ doc.format }}
+                </div>
+                <div class="doc">
+                  <div class="doc-title">{{ doc.title }}</div>
+                  <div class="doc-meta">
+                    {{ doc.size }} • {{ doc.updatedLabel }}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                class="dl"
+                type="button"
+                (click)="downloadDoc(doc)"
+                aria-label="Download document"
+              >
+                <!-- Download icon -->
+                <svg
+                  viewBox="0 0 24 24"
+                  class="dl-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <path d="M7 10l5 5 5-5"></path>
+                  <path d="M12 15V3"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
